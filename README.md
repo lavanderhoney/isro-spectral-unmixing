@@ -17,6 +17,8 @@ I plan the directories to be like this, and will add stuff their accordingly
 ├── dimension-reduction/ # Deep learning-based latent space mapping
 |
 ├── mineral-analysis/ # Downstream mineral analysis
+|
+├── results/ # Visualizations, abundance maps, clustering, and reconstructions
 
 
 ## 📎 Notes
