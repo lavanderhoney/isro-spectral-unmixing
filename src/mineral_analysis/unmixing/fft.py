@@ -7,13 +7,6 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap, BoundaryNorm
 
 #%%
-try:
-	from src.utils.dataloaders import open_datacube
-except Exception:
-	# Fallback import path if used as a package module
-	from utils.dataloaders import open_datacube
-
-
 def spectral_fft_features(H: np.ndarray, keep: int = 16) -> np.ndarray:
 	"""
 	Compute FFT magnitude features along the spectral axis for each pixel.
@@ -198,6 +191,10 @@ def plot_cluster_map(label_map: np.ndarray,
 
 #%%
 if __name__ == "__main__":
+    try:
+        from src.utils.dataloaders import open_datacube
+    except ImportError:
+        from utils.dataloaders import open_datacube
     # Example usage
     data_path = "/teamspace/studios/this_studio/isro-spectral-unmixing/data/den_reflectance_ch2_iir_nci_20191208T1407123802_d_img_d18.npz"
     H, wavelengths = open_datacube(data_path)
