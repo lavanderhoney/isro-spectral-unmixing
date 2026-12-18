@@ -1,36 +1,27 @@
-# How much of a lunar spectrum do we need?
+# HSI Toolkit
 
-Experiments with Chandrayaan-2 Imaging Infrared Spectrometer (IIRS) data from my summer research internship at Nirma University's CSE Department, part of an ISRO-funded project. The manuscripts are unpublished. The benchmarks below are a later re-evaluation.
+A Python toolkit for hyperspectral imagery, starting with Chandrayaan-2 IIRS.
+This development build verifies packaging and isolated imports. Cube readers,
+analysis and the interactive application are planned.
 
-**Start here** · On a denoised IIRS strip, eight principal components represented 109 bands with a median reconstruction angle of 0.011° on held-out rows. This gives the neural models a concrete baseline to beat. The mineral predictions remain exploratory.
+## Verify a wheel
 
-## Reproduce the baseline
-
-From the repository root with Python 3.12 and Git LFS installed, run the following in a virtual environment.
+Use Python 3.11 or newer in a fresh virtual environment. From the repository root run
 
 ```sh
-git lfs pull
-python -m pip install numpy==2.0.2
-python scripts/benchmark_pca.py
+python -m pip wheel --no-deps --wheel-dir dist .
+python -m pip install --no-index --find-links dist hsi-toolkit
+python -m pip check
+python -I -m unittest discover -s tests -v
 ```
 
-The script reads the tracked 2019-12-08 08:14 strip (109 bands × 1,001 rows × 250 columns). It fits a mean and PCA basis on the first 800 rows and reconstructs the remaining 50,250 spectra. Every pixel keeps its spatial position.
+The package currently needs no runtime dependencies. The tests target a regular
+wheel install and require no mission files, model weights or GPU.
 
-| Components | Size ratio | Reflectance RMSE | Median angle | 95th percentile angle |
-| ---: | ---: | ---: | ---: | ---: |
-| 4 | 27.18× | 0.000153 | 0.065° | 0.145° |
-| 8 | 13.59× | 0.000023 | 0.011° | 0.023° |
-| 16 | 6.80× | 0.000004 | 0.002° | 0.003° |
+## Research archive
 
-Size ratio divides the original float64 array bytes by the combined bytes of the scores, basis and mean. It excludes file encoding, metadata and wavelength grids. No downlink rate was measured. The split applies after preprocessing, so nearby pixels may be correlated. Small whole-spectrum errors can still hide changes to narrow absorption features.
-
-## Two internship experiments
-
-- **Spectral representation.** I contributed sections II.B, II.C, III and IV of the dimensionality reduction draft. The [constrained autoencoder experiments](src/mineral_analysis/unmixing/) use a nonlinear encoder and a linear mixing decoder. Nonnegative weights that sum to one make a mixture interpretation possible. Identifying the components requires independent evidence. [VAE experiments](src/dimension_reduction/) explore alternative representations.
-- **Mineral candidates.** I proposed applying a classifier trained on labeled RELAB spectra to unlabeled IIRS observations. The [FFT pipeline](src/mineral_analysis/fft_classification_pipeline.py) clusters spectra by Fourier magnitudes and classifies each cluster's mean spectrum with a 1D CNN. A cluster mean may contain multiple minerals. The classifier has four choices and no unknown class.
-
-See the [cross-scene measurements and validation issues](docs/evaluation.md). The original training scripts contain environment-specific paths and require additional data. The PCA command above is self-contained once Git LFS has fetched the sample.
-
-## Data and attribution
-
-We acknowledge data from [ISRO's Chandrayaan-2 mission](https://www.isro.gov.in/Chandrayaan2.html), archived at the Indian Space Science Data Centre (ISSDC). Laboratory spectra came from RELAB. See [repository terms](LICENSE.md).
+The local branch `legacy` preserves the internship code and evaluation scripts.
+Use `git show legacy:docs/evaluation.md` to inspect the historical experiments.
+Ignored datasets remain in the original checkout. Keep them outside this package.
+The processed IIRS demonstration and independent calibration work have separate
+release criteria. See [license terms](LICENSE.md).

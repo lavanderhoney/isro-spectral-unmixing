@@ -1,16 +1,18 @@
-[project]
-name = "isro_spectral_unmixing"
-version = "0.1.0"
-description = "HSI spectral unmixing project files"
-authors = [
-  { name="lavanderhoney", email="milapp857@gmail.com" }
-]
-dependencies = []
-
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=75"]
 build-backend = "setuptools.build_meta"
 
-[tool.setuptools]
-packages = ["mineral_analysis", "dimension_reduction"]
-package-dir = {"" = "src"}
+[project]
+name = "hsi-toolkit"
+version = "0.1.0.dev0"
+description = "Hyperspectral image analysis with a Chandrayaan-2 case study"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{name = "Milap Patel"}]
+license = {file = "LICENSE.md"}
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["hsi_toolkit", "hsi_toolkit.*"]
+namespaces = false
