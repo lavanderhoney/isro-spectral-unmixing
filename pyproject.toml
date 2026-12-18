@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hsi-toolkit"
-version = "0.1.0.dev0"
+version = "0.1.0.dev1"
 description = "Hyperspectral image analysis with a Chandrayaan-2 case study"
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [{name = "Milap Patel"}]
 license = {file = "LICENSE.md"}
-dependencies = []
+dependencies = ["numpy>=1.26,<3"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
