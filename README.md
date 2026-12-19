@@ -38,18 +38,25 @@ keeps the supplied order and never guesses a replacement grid.
   JSON-compatible metadata and georeference dictionaries. Save to a new
   path to avoid replacing an existing file.
 
-## Verify a wheel
+## Development with uv
 
-Use Python 3.11 or newer in a fresh virtual environment. From the repository root run
+Use Python 3.11 or newer. From the repository root run
 
 ```sh
-python -m pip wheel --wheel-dir dist .
-python -m pip install --no-index --find-links dist hsi-toolkit
-python -m pip check
-python -I -m unittest discover -s tests -v
+uv sync --locked --no-editable --reinstall-package hsi-toolkit
+uv run --no-sync ty check
+uv run --no-sync python -I -m unittest discover -s tests -v
+uv build --wheel
 ```
 
-NumPy is the only runtime dependency. Tests use synthetic fixtures.
+Repeat the sync after source edits to refresh the installed package.
+The installation tests expect a regular wheel installation. NumPy is the
+only runtime dependency. The development group supplies ty.
+
+Use the public types in `hsi_toolkit.types` for cube inputs, masks, wavelength
+grids and spectra. Array dimensions and physical units are checked at runtime.
+The package ships a `py.typed` marker. Static examples in `tests/type_contracts.py`
+verify both accepted calls and diagnostic codes for invalid inputs.
 
 ## Research archive
 

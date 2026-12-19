@@ -16,3 +16,18 @@ dependencies = ["numpy>=1.26,<3"]
 where = ["src"]
 include = ["hsi_toolkit", "hsi_toolkit.*"]
 namespaces = false
+
+[dependency-groups]
+dev = ["ty==1.5.0"]
+
+[tool.setuptools.package-data]
+hsi_toolkit = ["py.typed"]
+
+[tool.ty.src]
+include = ["src", "tests"]
+
+[tool.ty.terminal]
+error-on-warning = true
+
+[tool.ty.rules]
+unused-ignore-comment = "error"
